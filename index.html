@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <title>Enhanced Dashboard</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <span class="material-symbols-outlined sidebar-icon">menu</span>
+  
+  <div class="main-content">
+    <header>
+      <nav>
+        <h1 id="logo">Business Dashboard</h1>
+        <ul>
+          <li><span class="material-symbols-outlined">notifications</span></li>
+          <li><span class="material-symbols-outlined">message</span></li>
+          <li><span class="material-symbols-outlined">account_circle</span></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <div class="slider-container">
+    <div class="sidebar">
+      <h2><span class="material-symbols-outlined">dashboard</span>Dashboard</h2>
+      <ul class="sidebar-links">
+        <li><span class="material-symbols-outlined">home</span><a href="#">Home</a></li>
+        <li><span class="material-symbols-outlined">person</span><a href="#">Profile</a></li>
+        <li><span class="material-symbols-outlined">analytics</span><a href="#">Analytics</a></li>
+        <li><span class="material-symbols-outlined">shopping_bag</span><a href="#">Orders</a></li>
+        <li><span class="material-symbols-outlined">group</span><a href="#">Customers</a></li>
+        <li><span class="material-symbols-outlined">inventory</span><a href="#">Products</a></li>
+        <li><span class="material-symbols-outlined">settings</span><a href="#">Settings</a></li>
+        <li><span class="material-symbols-outlined">logout</span><a href="#">Logout</a></li>
+      </ul>
+    </div>
+    <div class="blur-background"></div>
+  </div>
+    
+    <div class="dashboard-grid">
+      <!-- Summary Cards -->
+      <div class="card card-revenue">
+        <div class="card-content">
+          <h3 id="revenue">₹18,526</h3>
+          <p>Total Revenue</p>
+          <p><span class="material-symbols-outlined">arrow_upward</span> <span id="revenue-perc">3.2% from last week</span></p>
+        </div>
+        <div class="img-container" style="background-color: rgba(52, 152, 219, 0.15);">
+          <span class="material-symbols-outlined" style="color: #3498db;">payments</span>
+        </div>
+      </div>
+      
+      <div class="card card-orders">
+        <div class="card-content">
+          <h3 id="orders">2,436</h3>
+          <p>Total Orders</p>
+          <p><span class="material-symbols-outlined">arrow_upward</span>4.8% from last week</p>
+        </div>
+        <div class="img-container" style="background-color: rgba(46, 204, 113, 0.15);">
+          <span class="material-symbols-outlined" style="color: #2ecc71;">shopping_bag</span>
+        </div>
+      </div>
+      
+      <div class="card card-customers">
+        <div class="card-content">
+          <h3>1,284</h3>
+          <p>New Customers</p>
+          <p><span class="material-symbols-outlined">arrow_upward</span>2.8% from last week</p>
+        </div>
+        <div class="img-container" style="background-color: rgba(231, 76, 60, 0.15);">
+          <span class="material-symbols-outlined" style="color: #e74c3c;">group</span>
+        </div>
+      </div>
+      
+      <div class="card card-average">
+        <div class="card-content">
+          <h3>₹134</h3>
+          <p>Average Order</p>
+          <p><span class="material-symbols-outlined">arrow_upward</span>5.6% from last week</p>
+        </div>
+        <div class="img-container" style="background-color: rgba(243, 156, 18, 0.15);">
+          <span class="material-symbols-outlined" style="color: #f39c12;">trending_up</span>
+        </div>
+      </div>
+      
+      <!-- Sales Chart -->
+      <div class="chart-container chart-sales">
+        <div class="chart-header">
+          <h3>Sales Overview</h3>
+          <div class="chart-options">
+            <button class="active">Weekly</button>
+            <button>Monthly</button>
+            <button>Yearly</button>
+          </div>
+        </div>
+        <canvas id="salesChart"></canvas>
+      </div>
+      
+      <!-- Revenue Chart -->
+      <div class="chart-container chart-revenue">
+        <div class="chart-header">
+          <h3>Revenue Sources</h3>
+        </div>
+        <canvas id="revenueChart"></canvas>
+      </div>
+      
+      <!-- Customers Chart -->
+      <div class="chart-container chart-customers">
+        <div class="chart-header">
+          <h3>Customers</h3>
+        </div>
+        <canvas id="customersChart"></canvas>
+      </div>
+      
+      <!-- Orders Chart -->
+      <div class="chart-container chart-orders">
+        <div class="chart-header">
+          <h3>Orders by Category</h3>
+        </div>
+        <canvas id="ordersChart"></canvas>
+      </div>
+      
+      <!-- Traffic Chart -->
+      <div class="chart-container chart-traffic">
+        <div class="chart-header">
+          <h3>Traffic Sources</h3>
+        </div>
+        <canvas id="trafficChart"></canvas>
+      </div>
+      
+      <!-- Activity Table -->
+      <div class="chart-container chart-activity">
+        <div class="chart-header">
+          <h3>Recent Activity</h3>
+          <div class="chart-options">
+            <button>View All</button>
+          </div>
+        </div>
+        <table class="activity-table">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Customer</th>
+              <th>Date</th>
+              <th>Amount</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>#ORD-0215</td>
+              <td>John Smith</td>
+              <td>24 Oct 2023</td>
+              <td>₹2,541</td>
+              <td><span class="status status-completed">Completed</span></td>
+            </tr>
+            <tr>
+              <td>#ORD-0214</td>
+              <td>Sarah Johnson</td>
+              <td>24 Oct 2023</td>
+              <td>₹1,287</td>
+              <td><span class="status status-processing">Processing</span></td>
+            </tr>
+            <tr>
+              <td>#ORD-0213</td>
+              <td>Michael Brown</td>
+              <td>23 Oct 2023</td>
+              <td>₹3,452</td>
+              <td><span class="status status-completed">Completed</span></td>
+            </tr>
+            <tr>
+              <td>#ORD-0212</td>
+              <td>Emily Davis</td>
+              <td>23 Oct 2023</td>
+              <td>₹842</td>
+              <td><span class="status status-pending">Pending</span></td>
+            </tr>
+            <tr>
+              <td>#ORD-0211</td>
+              <td>Robert Wilson</td>
+              <td>22 Oct 2023</td>
+              <td>₹1,695</td>
+              <td><span class="status status-completed">Completed</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="./script.js" defer></script>
+</body>
+</html>
